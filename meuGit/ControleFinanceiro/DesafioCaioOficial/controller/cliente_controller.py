@@ -2,14 +2,6 @@ from fastapi import APIRouter
 
 from models.cliente import Cliente
 
-from service.cliente_service import (
-    cadastrar
-)
-
-from service.cliente_service import (
-    cadastrar,
-    buscar
-)
 
 from service.cliente_service import (
     cadastrar,
