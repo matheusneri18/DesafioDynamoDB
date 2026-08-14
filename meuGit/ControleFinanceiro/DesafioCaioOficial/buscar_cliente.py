@@ -11,7 +11,7 @@ cliente_id = sys.argv[1]
 
 dynamodb = boto3.resource(
     "dynamodb",
-    endpoint_url="http://localhost:4556",
+    #endpoint_url="http://localhost:4556",
     region_name="us-east-1",
     aws_access_key_id="fake",
     aws_secret_access_key="fake"
