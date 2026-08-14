@@ -1,14 +1,16 @@
 version: '3.8'
 
 services:
-
   localstack:
     image: localstack/localstack:3.5
     container_name: localstack
-
     ports:
-      - "4566:4566"
-
+      - "4566:4566"            # Porta padrão para todos os serviços AWS no LocalStack
     environment:
       - SERVICES=dynamodb
       - AWS_DEFAULT_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test     # Credenciais padrão dentro do container
+      - AWS_SECRET_ACCESS_KEY=test # Credenciais padrão dentro do container
+    volumes:
+      - "./localstack_data:/var/lib/localstack" # Garante que seus dados/tabelas não somem ao desligar o container
+      - "/var/run/docker.sock:/var/run/docker.sock" # Necessário para o LocalStack gerenciar containers internos
