@@ -1,34 +1,60 @@
+import json
 import boto3
 
-dynamodb = boto3.resource(
-    "dynamodb",
-    endpoint_url="http://localhost:4566",
-    region_name="us-east-1",
-    aws_access_key_id="test",
-    aws_secret_access_key="test"
+lambda_client = boto3.client(
+    "lambda",
+    region_name="sa-east-1"
 )
-
-table = dynamodb.Table("Clientes")
 
 
 def salvar(cliente):
 
-    table.put_item(
-        Item=cliente
+    payload = {
+        "acao": "salvar",
+        "cliente": cliente
+    }
+
+    lambda_client.invoke(
+        FunctionName="DesafioCaioLambda",
+        InvocationType="RequestResponse",
+        Payload=json.dumps(payload)
     )
+
 
 def buscar_por_id(cliente_id):
 
-    response = table.get_item(
-        Key={
-            "id": cliente_id
-        }
+    payload = {
+        "acao": "buscar_por_id",
+        "id": cliente_id
+    }
+
+    response = lambda_client.invoke(
+        FunctionName="DesafioCaioLambda",
+        InvocationType="RequestResponse",
+        Payload=json.dumps(payload)
     )
 
-    return response.get("Item")
+    retorno = json.loads(
+        response["Payload"].read()
+    )
+
+    return retorno
+
 
 def buscar_todos():
 
-    response = table.scan()
+    payload = {
+        "acao": "buscar_todos"
+    }
 
-    return response.get("Items", [])
+    response = lambda_client.invoke(
+        FunctionName="DesafioCaioLambda",
+        InvocationType="RequestResponse",
+        Payload=json.dumps(payload)
+    )
+
+    retorno = json.loads(
+        response["Payload"].read()
+    )
+
+    return retorno 

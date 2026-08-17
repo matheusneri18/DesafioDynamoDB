@@ -10,6 +10,8 @@ def validar_cpf(cpf: str):
 
 def validar_maioridade(data_nascimento: str):
 
+    print(f"DATA RECEBIDA: [{data_nascimento}]")
+
     nascimento = datetime.strptime(
         data_nascimento,
         "%d/%m/%Y"
